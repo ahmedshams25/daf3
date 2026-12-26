@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم — فرخة ونص</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23D62828'/><text y='.9em' x='50%' text-anchor='middle' font-size='52' fill='white'>%D9%81</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin">
+
+<!-- ======= شاشة الدخول ======= -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+    <div class="logo-icon" id="loginLogo">ف</div>
+    <h1>لوحة تحكم <span id="loginStoreName">فرخة ونص</span></h1>
+    <p>اكتب كلمة السر عشان تدخل</p>
+    <input type="password" id="loginPass" placeholder="كلمة السر" autocomplete="current-password">
+    <div class="err" id="loginErr">كلمة السر غلط، حاول تاني</div>
+    <button id="loginBtn">دخول</button>
+    <a class="login-back" href="index.html">‹ رجوع للمتجر</a>
+  </div>
+</div>
+
+<!-- ======= التخطيط ======= -->
+<div class="admin-layout" id="adminLayout" style="display:none;">
+
+  <!-- الشريط الجانبي -->
+  <aside class="admin-side">
+    <div class="brand">
+      <span class="logo-icon" id="sideLogo">ف</span>
+      <div>
+        <strong id="sideStoreName">فرخة ونص</strong>
+        <small>لوحة التحكم</small>
+      </div>
+    </div>
+    <nav class="admin-nav">
+      <button data-tab="products" class="active">📦 المنتجات</button>
+      <button data-tab="orders">🧾 الطلبات</button>
+      <button data-tab="appearance">🎨 المظهر</button>
+      <button data-tab="settings">⚙️ الإعدادات</button>
+    </nav>
+    <div class="admin-side-foot">
+      <a href="index.html" target="_blank">🏠 فتح المتجر</a>
+      <button id="logoutBtn">🚪 خروج</button>
+    </div>
+  </aside>
+
+  <!-- المحتوى -->
+  <main class="admin-main">
+
+    <!-- ====== المنتجات ====== -->
+    <section id="tab-products">
+      <div class="admin-head">
+        <div>
+          <h2>المنتجات</h2>
+          <p>ضيف منتج، عدل الأسعار والمخزون، ورفع الصور</p>
+        </div>
+        <button class="abtn" id="addProductBtn">＋ منتج جديد</button>
+      </div>
+
+      <div class="acard">
+        <div class="prod-list" id="prodList"></div>
+      </div>
+    </section>
+
+    <!-- ====== الطلبات ====== -->
+    <section id="tab-orders" style="display:none;">
+      <div class="admin-head">
+        <div>
+          <h2>الطلبات</h2>
+          <p>كل طلب بيتسجل هنا + بيوصلك إشعار واتساب فوراً (لو مفعّل)</p>
+        </div>
+      </div>
+      <div id="ordersList"></div>
+    </section>
+
+    <!-- ====== المظهر ====== -->
+    <section id="tab-appearance" style="display:none;">
+      <div class="admin-head">
+        <div>
+          <h2>المظهر</h2>
+          <p>عدل ألوان الموقع، اللوجو، الهيرو، والنصوص — التغيير بيوفر تلقائي</p>
+        </div>
+      </div>
+
+      <!-- الهوية -->
+      <div class="acard">
+        <h3>الهوية</h3>
+        <p class="hint">اسم المتجر وشكل اللوجو</p>
+        <div class="agrid2">
+          <div class="afield"><label>اسم المتجر</label><input type="text" data-set="storeName"></div>
+          <div class="afield"><label>نص اللوجو</label><input type="text" data-set="logoText"></div>
+          <div class="afield">
+            <label>أيقونة اللوجو</label>
+            <select data-set="logoIcon">
+              <option value="flame">شعلة (افتراضي)</option>
+              <option value="emoji">إيموجي / حرف</option>
+            </select>
+          </div>
+          <div class="afield"><label>الإيموجي أو الحرف</label><input type="text" data-set="logoEmoji" maxlength="3"></div>
+        </div>
+      </div>
+
+      <!-- الألوان -->
+      <div class="acard">
+        <h3>الألوان</h3>
+        <p class="hint">دي الألوان الأساسية للمتجر كله</p>
+        <div class="color-grid">
+          <div class="color-field"><label>الأساسي (أزرار/أسعار)</label><input type="color" data-color="primary"></div>
+          <div class="color-field"><label>التمييز (أصفر)</label><input type="color" data-color="gold"></div>
+          <div class="color-field"><label>الخلفية</label><input type="color" data-color="bg"></div>
+          <div class="color-field"><label>سطح/شريط</label><input type="color" data-color="surface"></div>
+          <div class="color-field"><label>الفوتر/الغامق</label><input type="color" data-color="dark"></div>
+          <div class="color-field"><label>النصوص</label><input type="color" data-color="ink"></div>
+        </div>
+        <div style="margin-top:1rem;"><button class="abtn secondary" id="resetColorsBtn">↺ رجّع الألوان الافتراضية</button></div>
+      </div>
+
+      <!-- الهيرو -->
+      <div class="acard">
+        <h3>الغلاف الرئيسي (الهيرو)</h3>
+        <p class="hint">أول حاجة العميل يشوفها في الصفحة الرئيسية</p>
+        <div class="agrid2">
+          <div class="afield"><label>الشارة الصغيرة</label><input type="text" data-set="hero.badge"></div>
+          <div class="afield"><label>زرار الكول تو أكشن</label><input type="text" data-set="hero.cta"></div>
+          <div class="afield"><label>العنوان — سطر أول</label><input type="text" data-set="hero.title1"></div>
+          <div class="afield"><label>العنوان — سطر تاني (مميز)</label><input type="text" data-set="hero.title2"></div>
+        </div>
+        <div class="afield"><label>الوصف</label><textarea data-set="hero.subtitle"></textarea></div>
+        <div class="afield">
+          <label>صورة الغلاف</label>
+          <input type="file" accept="image/*" id="heroImageInput">
+          <small>اختار صورة من جهازك — بتضغط تلقائياً</small>
+        </div>
+      </div>
+
+      <!-- المميزات -->
+      <div class="acard">
+        <h3>شريط المميزات</h3>
+        <p class="hint">التلات حاجات اللي تحت الغلاف</p>
+        <div id="featuresEditor"></div>
+      </div>
+
+      <!-- التصنيفات -->
+      <div class="acard">
+        <h3>التصنيفات</h3>
+        <p class="hint">بتظهر كفلاتر فوق المنتجات</p>
+        <div class="cat-chips" id="catChips"></div>
+        <div class="cat-add">
+          <input type="text" id="newCatInput" placeholder="اسم تصنيف جديد">
+          <button class="abtn secondary" id="addCatBtn">＋ إضافة</button>
+        </div>
+      </div>
+
+      <!-- النصوص -->
+      <div class="acard">
+        <h3>النصوص</h3>
+        <p class="hint">عناوين الأقسام ونصوص ثابتة في الموقع</p>
+        <div class="agrid2">
+          <div class="afield"><label>عنوان قسم المنتجات</label><input type="text" data-set="texts.productsTitle"></div>
+          <div class="afield"><label>وصف قسم المنتجات</label><input type="text" data-set="texts.productsSubtitle"></div>
+          <div class="afield"><label>عنوان الاقتراحات (صفحة المنتج)</label><input type="text" data-set="texts.relatedTitle"></div>
+          <div class="afield"><label>عنوان صفحة الطلب</label><input type="text" data-set="texts.checkoutTitle"></div>
+          <div class="afield"><label>عنوان صفحة النجاح</label><input type="text" data-set="texts.successTitle"></div>
+        </div>
+        <div class="afield"><label>نص الفوتر</label><textarea data-set="texts.footerDesc"></textarea></div>
+      </div>
+    </section>
+
+    <!-- ====== الإعدادات ====== -->
+    <section id="tab-settings" style="display:none;">
+      <div class="admin-head">
+        <div>
+          <h2>الإعدادات</h2>
+          <p>الواتساب، الشحن، كلمة السر، ونسخ البيانات</p>
+        </div>
+      </div>
+
+      <!-- الواتساب -->
+      <div class="acard">
+        <h3>إشعار الواتساب (CallMeBot)</h3>
+        <p class="hint">لما العميل يأكد الطلب توصلك رسالة واتساب بكل التفاصيل على رقمك</p>
+        <div class="agrid2">
+          <div class="afield">
+            <label>رقمك (صاحب المطعم)</label>
+            <input type="text" id="waPhone" placeholder="201012345678" dir="ltr">
+            <small>بصيغة دولية بدون + أو مسافات — مصر: 20 + رقمك بدون الصفر</small>
+          </div>
+          <div class="afield">
+            <label>مفتاح CallMeBot (API Key)</label>
+            <input type="text" id="waKey" placeholder="123456" dir="ltr">
+            <small>بيوصلك بعد تسجيل الرقم في CallMeBot</small>
+          </div>
+        </div>
+        <div class="afield">
+          <label>الإرسال التلقائي عند الطلب</label>
+          <div><button class="toggle" id="waToggle"></button></div>
+        </div>
+        <div class="help-note">
+          <strong>إزاي تجيب المفتاح؟ (مجاني، مرة واحدة بس)</strong>
+          <ol>
+            <li>ضيف الرقم <code>+34 621 331 709</code> في جهات اتصال موبايلك (ده رقم بوت CallMeBot) وسمّيه أي حاجة.</li>
+            <li>ابعتلهم رسالة واتساب مكتوب فيها: <code>I allow callmebot to send me messages</code></li>
+            <li>هيردولك برسالة فيها مفتاحك — اكتبه في الخانة اللي فوق واحفظ.</li>
+          </ol>
+        </div>
+        <div style="margin-top:.9rem;">
+          <button class="abtn secondary" id="testWaBtn">📲 ابعت رسالة تجربة</button>
+        </div>
+      </div>
+
+      <!-- الشحن -->
+      <div class="acard">
+        <h3>الشحن</h3>
+        <div class="afield" style="max-width:260px;">
+          <label>رسوم الشحن (ج.م)</label>
+          <input type="number" id="shippingFee" min="0">
+        </div>
+      </div>
+
+      <!-- الأمان -->
+      <div class="acard">
+        <h3>كلمة سر الداشبورد</h3>
+        <div class="agrid2">
+          <div class="afield"><label>كلمة سر جديدة</label><input type="password" id="newPass" placeholder="اتركها فاضية لو مش عايز تغير"></div>
+        </div>
+      </div>
+
+      <!-- البيانات -->
+      <div class="acard">
+        <h3>البيانات</h3>
+        <p class="hint">لما ننقل لـ Firebase هتقدر ترفع نفس البيانات — احفظ نسخة احتياطية دلوقتي</p>
+        <div style="display:flex; gap:.7rem; flex-wrap:wrap;">
+          <button class="abtn secondary" id="exportBtn">⬇️ تصدير نسخة (JSON)</button>
+          <button class="abtn secondary" id="importBtn">⬆️ استيراد نسخة</button>
+          <input type="file" id="importFile" accept="application/json" style="display:none;">
+          <button class="abtn danger" id="resetBtn">🗑 رجّع البيانات الافتراضية</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ======= مودال المنتج ======= -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">منتج جديد</h3>
+      <button class="icon-btn" id="modalClose">✕</button>
+    </div>
+    <form id="productForm">
+      <input type="hidden" id="pfId">
+      <div class="afield">
+        <label>الصورة الرئيسية</label>
+        <img class="img-preview" id="pfPreview" src="" alt="">
+        <input type="file" accept="image/*" id="pfImage">
+        <input type="hidden" id="pfImageData">
+        <small>مش عايز ترفع صورة؟ الصورة القديمة هتفضل زي ما هي</small>
+      </div>
+      <div class="afield">
+        <label>صور إضافية للمنتج (جاليري)</label>
+        <input type="file" accept="image/*" id="pfGallery" multiple>
+        <small>ضيف أكتر من صورة عشان العميل يشوف المنتج من كل الزوايا</small>
+        <div class="gallery-thumbs" id="pfGalleryThumbs"></div>
+      </div>
+      <div class="afield"><label>اسم المنتج</label><input type="text" id="pfName" required></div>
+      <div class="agrid2">
+        <div class="afield">
+          <label>التصنيف</label>
+          <input type="text" id="pfCategory" list="catList" required>
+          <datalist id="catList"></datalist>
+        </div>
+        <div class="afield"><label>المخزون (الكمية المتاحة)</label><input type="number" id="pfStock" min="0" required></div>
+        <div class="afield"><label>السعر (ج.م)</label><input type="number" id="pfPrice" min="0" required></div>
+        <div class="afield"><label>السعر قبل الخصم (اختياري)</label><input type="number" id="pfOldPrice" min="0" placeholder="اتركه فاضي لو مفيش خصم"></div>
+      </div>
+      <div class="afield"><label>الوصف</label><textarea id="pfDesc" required></textarea></div>
+      <div class="afield">
+        <label>معروض للبيع؟</label>
+        <div><button type="button" class="toggle on" id="pfActive"></button></div>
+      </div>
+      <div class="modal-foot">
+        <button type="submit" class="abtn">💾 حفظ المنتج</button>
+        <button type="button" class="abtn secondary" id="modalCancel">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

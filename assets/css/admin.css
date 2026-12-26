@@ -1,0 +1,233 @@
+/* لوحة تحكم فرخة ونص */
+:root{
+  --adm-bg:#F6F2F0; --adm-card:#FFFFFF; --adm-ink:#1C1C1C; --adm-muted:#7A6E6A;
+  --adm-line:#ECE4E0; --adm-primary:#D62828; --adm-dark:#101010; --adm-green:#1E9B5B; --adm-red:#D62828;
+}
+body.admin{ background:var(--adm-bg); font-family:'Cairo',sans-serif; color:var(--adm-ink); }
+
+/* ---------- شاشة الدخول ---------- */
+.login-overlay{
+  position:fixed; inset:0; z-index:200;
+  background:var(--adm-dark);
+  display:grid; place-items:center;
+}
+.login-box{
+  background:var(--adm-card); border-radius:24px;
+  padding:2.5rem 2.2rem; width:min(380px,92vw); text-align:center;
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.5);
+}
+.login-box .logo-icon{ width:52px; height:52px; border-radius:16px; background:var(--adm-primary); color:#fff; display:grid; place-items:center; margin:0 auto 1rem; font-size:1.5rem; }
+.login-box .logo-icon svg{ width:26px; height:26px; fill:currentColor; }
+.login-box h1{ font-family:'Baloo Bhaijaan 2'; font-size:1.7rem; font-weight:800; margin-bottom:.3rem; }
+.login-box p{ color:var(--adm-muted); font-size:.9rem; margin-bottom:1.4rem; }
+.login-box input{
+  width:100%; padding:.8rem 1rem; border-radius:14px; text-align:center;
+  border:1.5px solid var(--adm-line); background:var(--adm-bg); outline:none; margin-bottom:.8rem;
+}
+.login-box input:focus{ border-color:var(--adm-primary); }
+.login-box .err{ color:var(--adm-red); font-size:.82rem; margin-bottom:.6rem; display:none; }
+.login-box button{ width:100%; padding:.8rem; border-radius:999px; background:var(--adm-primary); color:#fff; font-family:'Baloo Bhaijaan 2'; font-weight:700; font-size:1rem; }
+.login-box button:hover{ filter:brightness(.94); }
+.login-back{ color:var(--adm-muted); font-size:.85rem; margin-top:1rem; display:inline-block; }
+
+/* ---------- التخطيط ---------- */
+.admin-layout{ display:flex; min-height:100vh; }
+.admin-side{
+  width:250px; flex:none; background:var(--adm-dark); color:#EDE7E4;
+  display:flex; flex-direction:column; padding:1.4rem 1rem;
+  position:sticky; top:0; height:100vh;
+}
+.admin-side .brand{ display:flex; align-items:center; gap:.6rem; padding:.4rem .5rem 1.2rem; border-bottom:1px solid rgba(237,231,228,.12); }
+.admin-side .brand .logo-icon{ width:38px; height:38px; border-radius:12px; background:var(--adm-primary); color:#fff; display:grid; place-items:center; font-size:1rem; }
+.admin-side .brand .logo-icon svg{ width:18px; height:18px; fill:currentColor; }
+.admin-side .brand strong{ font-family:'Baloo Bhaijaan 2'; font-size:1.25rem; font-weight:800; color:#fff; }
+.admin-side .brand small{ display:block; color:rgba(237,231,228,.55); font-size:.7rem; }
+.admin-nav{ flex:1; margin-top:1rem; display:flex; flex-direction:column; gap:.25rem; }
+.admin-nav button{
+  display:flex; align-items:center; gap:.7rem;
+  padding:.72rem .9rem; border-radius:12px;
+  color:rgba(237,231,228,.8); font-size:.98rem; font-weight:600; text-align:right;
+  transition:all .15s;
+}
+.admin-nav button:hover{ background:rgba(255,255,255,.06); color:#fff; }
+.admin-nav button.active{ background:var(--adm-primary); color:#fff; }
+.admin-side-foot{ border-top:1px solid rgba(237,231,228,.12); padding-top:.8rem; display:flex; flex-direction:column; gap:.25rem; }
+.admin-side-foot a, .admin-side-foot button{
+  display:flex; align-items:center; gap:.7rem; padding:.6rem .9rem;
+  color:rgba(237,231,228,.7); font-size:.88rem; font-weight:600; border-radius:12px; text-align:right;
+}
+.admin-side-foot a:hover, .admin-side-foot button:hover{ background:rgba(255,255,255,.06); color:#fff; }
+
+.admin-main{ flex:1; padding:1.8rem 2.2rem 4rem; min-width:0; }
+.admin-head{ display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.6rem; flex-wrap:wrap; }
+.admin-head h2{ font-family:'Baloo Bhaijaan 2'; font-size:1.7rem; font-weight:800; }
+.admin-head p{ color:var(--adm-muted); font-size:.9rem; }
+
+/* ---------- كروت وعناصر ---------- */
+.acard{
+  background:var(--adm-card); border:1px solid var(--adm-line);
+  border-radius:20px; padding:1.4rem 1.6rem; margin-bottom:1.4rem;
+}
+.acard h3{ font-family:'Baloo Bhaijaan 2'; font-size:1.15rem; font-weight:700; margin-bottom:.2rem; }
+.acard .hint{ color:var(--adm-muted); font-size:.85rem; margin-bottom:1rem; }
+.abtn{
+  display:inline-flex; align-items:center; gap:.45rem;
+  padding:.55rem 1.3rem; border-radius:999px;
+  background:var(--adm-primary); color:#fff;
+  font-family:'Baloo Bhaijaan 2'; font-weight:600; font-size:.95rem;
+  transition:filter .15s;
+}
+.abtn:hover{ filter:brightness(.93); }
+.abtn.secondary{ background:transparent; border:1.5px solid var(--adm-line); color:var(--adm-ink); }
+.abtn.secondary:hover{ border-color:var(--adm-primary); color:var(--adm-primary); filter:none; }
+.abtn.danger{ background:var(--adm-red); }
+.abtn.ghost{ background:transparent; border:1.5px dashed var(--adm-line); color:var(--adm-muted); }
+
+.afield{ display:flex; flex-direction:column; gap:.3rem; margin-bottom:.9rem; }
+.afield label{ font-size:.85rem; font-weight:600; }
+.afield input[type=text], .afield input[type=number], .afield input[type=password], .afield textarea, .afield select{
+  padding:.65rem .9rem; border-radius:12px; border:1.5px solid var(--adm-line);
+  background:var(--adm-bg); outline:none; width:100%;
+}
+.afield input:focus, .afield textarea:focus, .afield select:focus{ border-color:var(--adm-primary); }
+.afield textarea{ min-height:80px; resize:vertical; }
+.afield small{ color:var(--adm-muted); font-size:.75rem; }
+.agrid2{ display:grid; grid-template-columns:1fr 1fr; gap:.9rem 1.2rem; }
+.agrid3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:.9rem 1.2rem; }
+
+/* ---------- جدول المنتجات ---------- */
+.prod-list{ display:flex; flex-direction:column; gap:.7rem; }
+.prod-row{
+  display:flex; align-items:center; gap:1rem;
+  background:var(--adm-card); border:1px solid var(--adm-line);
+  border-radius:16px; padding:.7rem 1rem;
+}
+.prod-row img{ width:58px; height:58px; border-radius:12px; object-fit:cover; }
+.prod-info{ flex:1; min-width:0; }
+.prod-info strong{ font-family:'Baloo Bhaijaan 2'; font-size:1rem; display:block; }
+.prod-info span{ color:var(--adm-muted); font-size:.8rem; }
+.prod-meta{ text-align:center; font-size:.85rem; color:var(--adm-muted); min-width:90px; }
+.prod-meta .price{ color:var(--adm-primary); font-weight:700; font-family:'Baloo Bhaijaan 2'; font-size:1rem; display:block; }
+.prod-actions{ display:flex; gap:.4rem; align-items:center; }
+.icon-btn{
+  width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
+  color:var(--adm-muted); font-size:.95rem;
+}
+.icon-btn:hover{ background:var(--adm-bg); color:var(--adm-ink); }
+.icon-btn.del:hover{ color:var(--adm-red); }
+.toggle{ position:relative; width:42px; height:24px; border-radius:999px; background:#DDD6D2; transition:background .2s; }
+.toggle::after{
+  content:''; position:absolute; top:3px; inset-inline-start:3px;
+  width:18px; height:18px; border-radius:50%; background:#fff; transition:inset-inline-start .2s;
+}
+.toggle.on{ background:var(--adm-green); }
+.toggle.on::after{ inset-inline-start:21px; }
+.badge{ font-size:.72rem; font-weight:700; padding:.12rem .6rem; border-radius:999px; }
+.badge.ok{ background:#E3F0E7; color:var(--adm-green); }
+.badge.warn{ background:#FBE3E3; color:var(--adm-primary); }
+
+/* ---------- الطلبات ---------- */
+.order-card{
+  background:var(--adm-card); border:1px solid var(--adm-line);
+  border-radius:18px; padding:1.2rem 1.4rem; margin-bottom:1rem;
+}
+.order-head{ display:flex; justify-content:space-between; align-items:center; gap:.8rem; flex-wrap:wrap; margin-bottom:.8rem; }
+.order-head strong{ font-family:'Baloo Bhaijaan 2'; font-size:1.05rem; }
+.order-head .date{ color:var(--adm-muted); font-size:.8rem; }
+.order-items{ border-block:1px solid var(--adm-line); padding-block:.6rem; margin-bottom:.8rem; }
+.order-items div{ display:flex; justify-content:space-between; font-size:.9rem; padding-block:.15rem; }
+.order-cust{ display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:.5rem; font-size:.88rem; color:var(--adm-muted); margin-bottom:.8rem; }
+.order-cust strong{ color:var(--adm-ink); }
+.order-foot{ display:flex; justify-content:space-between; align-items:center; gap:.8rem; flex-wrap:wrap; }
+.order-total{ font-family:'Baloo Bhaijaan 2'; font-weight:800; color:var(--adm-primary); font-size:1.15rem; }
+select.status{
+  padding:.4rem .8rem; border-radius:999px; border:1.5px solid var(--adm-line);
+  background:var(--adm-bg); font-size:.85rem; font-weight:600; outline:none;
+}
+.empty-note{ text-align:center; color:var(--adm-muted); padding:2.5rem 0; }
+
+/* ---------- المظهر: ألوان ---------- */
+.color-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:.9rem; }
+.color-field{ display:flex; flex-direction:column; gap:.35rem; }
+.color-field label{ font-size:.8rem; font-weight:600; color:var(--adm-muted); }
+.color-field input[type=color]{
+  width:100%; height:46px; border:none; border-radius:12px; cursor:pointer; background:none; padding:0;
+}
+.cat-chips{ display:flex; flex-wrap:wrap; gap:.5rem; }
+.cat-chip{
+  display:inline-flex; align-items:center; gap:.45rem;
+  background:var(--adm-bg); border:1.5px solid var(--adm-line);
+  border-radius:999px; padding:.3rem .9rem; font-size:.88rem; font-weight:600;
+}
+.cat-chip button{ color:var(--adm-red); font-weight:700; }
+.cat-add{ display:flex; gap:.5rem; margin-top:.7rem; }
+.cat-add input{ flex:1; padding:.5rem .9rem; border-radius:999px; border:1.5px solid var(--adm-line); background:var(--adm-bg); outline:none; }
+
+/* ---------- المودال ---------- */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:150;
+  display:none; place-items:center; padding:1rem;
+}
+.modal-overlay.open{ display:grid; }
+.modal{
+  background:var(--adm-card); border-radius:22px;
+  width:min(620px,94vw); max-height:92vh; overflow-y:auto;
+  padding:1.8rem 1.8rem 1.4rem;
+}
+.modal-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem; }
+.modal-head h3{ font-family:'Baloo Bhaijaan 2'; font-size:1.4rem; font-weight:800; }
+.modal .img-preview{
+  width:100%; height:190px; object-fit:cover;
+  border-radius:18px; margin-bottom:1rem; background:var(--adm-bg);
+}
+.modal-foot{ display:flex; gap:.8rem; justify-content:flex-start; margin-top:.6rem; }
+
+/* ---------- واتساب تعليمات ---------- */
+.help-note{
+  background:#E9F5EE; border:1px solid #BFDFCB; border-radius:14px;
+  padding:.9rem 1.1rem; font-size:.85rem; line-height:1.9; color:#2C5E42;
+}
+.help-note ol{ padding-inline-start:1.2rem; }
+.help-note code{ background:#fff; padding:.05rem .4rem; border-radius:6px; font-size:.8rem; direction:ltr; display:inline-block; }
+
+/* ---------- صور الجاليري في مودال المنتج ---------- */
+.gallery-thumbs{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.6rem; }
+.gt{
+  position:relative; width:64px; height:64px;
+  border-radius:12px; overflow:hidden; border:1px solid var(--adm-line);
+}
+.gt img{ width:100%; height:100%; object-fit:cover; }
+.gt button{
+  position:absolute; top:3px; inset-inline-start:3px;
+  width:20px; height:20px; border-radius:50%;
+  background:rgba(0,0,0,.68); color:#fff; font-size:.7rem;
+  display:grid; place-items:center;
+}
+.gt button:hover{ background:var(--adm-red); }
+
+/* ---------- Toast (مستخدم من style.css) ---------- */
+body.admin .toast{ background:var(--adm-dark); }
+
+@media (max-width: 900px){
+  .admin-layout{ flex-direction:column; }
+  .admin-side{ width:100%; height:auto; position:static; flex-direction:row; align-items:center; flex-wrap:wrap; gap:.5rem; }
+  .admin-side .brand{ border:none; padding:.2rem; }
+  .admin-nav{ flex-direction:row; flex-wrap:wrap; margin:0; }
+  .admin-side-foot{ border:none; padding:0; flex-direction:row; }
+  .admin-main{ padding:1.4rem 1rem 3rem; }
+  .agrid2, .agrid3{ grid-template-columns:1fr; }
+}
+@media (max-width: 620px){
+  .admin-head h2{ font-size:1.4rem; }
+  .acard{ padding:1.1rem 1rem; }
+  .prod-row{ flex-wrap:wrap; row-gap:.6rem; padding:.75rem .8rem; }
+  .prod-row > img{ width:54px; height:54px; }
+  .prod-info{ flex:1 1 60%; }
+  .prod-meta{ min-width:0; text-align:right; }
+  .prod-meta .price{ display:inline-block; margin-inline-end:.5rem; }
+  .prod-meta > span{ display:inline-block; }
+  .prod-actions{ margin-inline-start:auto; }
+  .cat-add{ flex-wrap:wrap; }
+  .order-head{ align-items:flex-start; }
+  .modal{ padding:1.3rem 1rem 1.1rem; }
+}

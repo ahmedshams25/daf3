@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تم الطلب — فرخة ونص</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23D62828'/><text y='.9em' x='50%' text-anchor='middle' font-size='52' fill='white'>%D9%81</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-icon"></span>
+      <span class="logo-text"></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#products">المنيو</a>
+      <button class="cart-btn">
+        <span class="cart-svg" style="display:inline-flex;width:18px;height:18px;"></span>
+        السلة
+        <span class="cart-badge" style="display:none;">٠</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="success-wrap">
+  <div>
+    <div class="check-circle"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>
+    <h1 data-s="texts.successTitle"></h1>
+    <p id="orderInfo"></p>
+    <div class="success-actions">
+      <a href="index.html" class="btn btn-primary">ارجع للمنيو</a>
+      <a class="btn btn-outline" id="waConfirm" target="_blank" rel="noopener" style="display:none;">
+        <span style="font-weight:700;color:#1FA855;">✆</span> تأكيد الطلب على واتساب
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-band"></div>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <h3 data-s="logoText"></h3>
+      <p data-s="texts.footerDesc"></p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#products">المنيو</a>
+      <a href="checkout.html">إتمام الطلب</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">© <span id="year"></span> <span data-s="storeName"></span> — كل الحقوق محفوظة · <a href="admin.html">لوحة التحكم</a></div>
+  </div>
+</footer>
+
+<div class="toast"></div>
+
+<script src="assets/js/store.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const n = parseInt(new URLSearchParams(location.search).get('n'), 10);
+  const order = getOrders().find(o => o.number === n);
+
+  if(order){
+    document.getElementById('orderInfo').innerHTML =
+      `رقم الطلب <strong style="color:var(--ink);direction:ltr;display:inline-block;">#${order.number}</strong>` +
+      ` — الإجمالي <strong style="color:var(--primary);">${egp(order.total)}</strong>، الدفع عند الاستلام.<br>هنتكلمك قريب للتأكيد.` +
+      (order.email ? `<br><span style="font-size:.85rem;">الإيميل المسجل: <strong dir="ltr" style="color:var(--ink);">${order.email}</strong></span>` : '');
+    // زرار واتساب احتياطي: لو الإشعار التلقائي وصل مش هيحتاج، بس لو حصلت مشكلة العميل يقدر يبعت
+    const w = getSettings().whatsapp;
+    if(w.ownerPhone){
+      const link = document.getElementById('waConfirm');
+      link.href = waOwnerLink(orderMessage(order));
+      link.style.display = '';
+    }
+  }else{
+    document.getElementById('orderInfo').textContent = 'مفيش تفاصيل للطلب ده — لو ده غلط ارجع اطلب تاني من المنيو.';
+  }
+});
+</script>
+</body>
+</html>
